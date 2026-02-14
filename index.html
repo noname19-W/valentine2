@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Chat ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#ffc0cb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.chatbox{
+background:white;
+width:300px;
+height:450px;
+border-radius:20px;
+padding:15px;
+display:flex;
+flex-direction:column;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.messages{
+flex:1;
+overflow-y:auto;
+}
+
+.msg{
+background:#ff4d6d;
+color:white;
+padding:10px;
+border-radius:15px;
+margin:5px 0;
+width:fit-content;
+animation:fade 0.5s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;}
+}
+
+button{
+border:none;
+background:#ff4d6d;
+color:white;
+padding:10px;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chatbox">
+<div class="messages" id="chat"></div>
+<button onclick="nextMsg()">ส่งข้อความ ❤️</button>
+</div>
+
+<script>
+
+let texts=[
+"กูดไนท์นะไอริน",
+"วันนี้วันอะไรกกันน้าาาาา",
+"Happy Valentine's Day ❤️",
+"เรามีอะไรจะบอก...",
+"ขอให้เป็นวันที่/เดือน/ปีที่ดีของไอรินนะ",
+"แอบตั้งใจทำนะแต่ไม่กล้าส่ง5555",
+"กว่าจะกล้าก็ดึกเลยหละ",
+"ถ้าไอรินเลือกที่จะเปิดลิงค์นี้ก็ขอบคุณมากๆเลยนะ",
+"อยากบอกว่าเราโครตจะแอบไม่กล้าเลยหละ",
+"Сладкие сны."
+];
+
+let index=0;
+
+function nextMsg(){
+if(index<texts.length){
+let div=document.createElement("div");
+div.className="msg";
+div.innerText=texts[index];
+document.getElementById("chat").appendChild(div);
+index++;
+}
+}
+
+</script>
+
+</body>
+</html>
